@@ -1,6 +1,4 @@
-import zipfile
-
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -49,6 +47,18 @@ html_content = """<!DOCTYPE html>
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-kitty-rose selection:text-kitty-charcoal">
+
+    <!-- แถบแจ้งเตือนสำหรับเจ้าของเว็บเพื่อฝังรูปภาพถาวร -->
+    <div id="owner-helper-bar" class="bg-kitty-ribbon text-white text-xs py-2.5 px-4 text-center flex flex-wrap items-center justify-center gap-3 shadow-sm">
+        <span>🎀 <strong>สำหรับเจ้าของเว็บ:</strong> หากรูปยังไม่ขึ้น กดปุ่มนี้เพื่อเลือกรูปจากเครื่อง แล้วคัดลอกโค้ดไปวางทับใน GitHub ได้เลยค่ะ</span>
+        <label class="cursor-pointer bg-white text-kitty-ribbon font-bold px-3.5 py-1 rounded-full shadow hover:bg-kitty-blush transition">
+            📷 เลือกรูปโปรไฟล์
+            <input type="file" id="image-uploader" accept="image/*" class="hidden">
+        </label>
+        <button id="copy-embedded-btn" class="hidden bg-emerald-500 text-white font-bold px-3.5 py-1 rounded-full shadow hover:bg-emerald-600 transition">
+            📋 คัดลอกโค้ดที่ฝังรูปแล้ว (นำไปวางใน GitHub)
+        </button>
+    </div>
 
     <!-- Navigation -->
     <nav class="sticky top-0 z-50 bg-kitty-cream/85 backdrop-blur-md border-b border-kitty-rose/30">
@@ -102,10 +112,11 @@ html_content = """<!DOCTYPE html>
                         <path d="M26 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6zm-4.5-3.2C16.8 11.4 8.2 7.5 4.8 11.2c-3.5 3.8-3.5 13.8 0 17.6 3.4 3.7 12-0.2 16.7-5.6-.9-1.9-.9-4.5 0-6.4zm21 0c4.7-5.4 13.3-9.3 16.7-5.6 3.5 3.8 3.5 13.8 0 17.6-3.4 3.7-12-0.2-16.7-5.6.9-1.9.9-4.5 0-6.4z"/>
                     </svg>
                     <div class="relative z-10 w-full h-full p-3">
-                        <div class="w-full h-full rounded-full bg-white border border-kitty-rose/60 overflow-hidden flex flex-col items-center justify-center text-center p-4 soft-shadow">
-                            <span class="text-5xl mb-2">🐱</span>
-                            <p class="font-medium text-sm text-kitty-charcoal">ปวีณา เหิมสารจอด</p>
-                            <p class="text-xs text-kitty-muted mt-1">(ใส่รูปโปรไฟล์ของคุณได้ที่นี่)</p>
+                        <div class="w-full h-full rounded-full bg-white border border-kitty-rose/60 overflow-hidden soft-shadow flex items-center justify-center">
+                            <img id="profile-img"
+                                 src="https://raw.githubusercontent.com/69202302054-lab/Pawina-Hoemsanchot/main/photo.jpeg" 
+                                 alt="นางสาวปวีณา เหิมสารจอด (อุ๋มอิ๋ม)" 
+                                 class="w-full h-full object-cover object-center">
                         </div>
                     </div>
                 </div>
@@ -255,48 +266,82 @@ html_content = """<!DOCTYPE html>
         </div>
     </footer>
 
+    <script>
+        const imgEl = document.getElementById('profile-img');
+        const uploader = document.getElementById('image-uploader');
+        const copyBtn = document.getElementById('copy-embedded-btn');
+        const helperBar = document.getElementById('owner-helper-bar');
+
+        // 1. ตรวจสอบลิงก์รูปภาพอัตโนมัติใน GitHub
+        const fallbackUrls = [
+            'photo.jpeg', 'Photo.jpeg', 'photo.jpg', 'Photo.jpg',
+            'https://raw.githubusercontent.com/69202302054-lab/Pawina-Hoemsanchot/main/Photo.jpeg',
+            'https://raw.githubusercontent.com/69202302054-lab/Pawina-Hoemsanchot/master/photo.jpeg',
+            'https://raw.githubusercontent.com/69202302054-lab/Pawina-Hoemsanchot/master/Photo.jpeg'
+        ];
+        let attempt = 0;
+        imgEl.onerror = function() {
+            if (attempt < fallbackUrls.length) {
+                imgEl.src = fallbackUrls[attempt++];
+            }
+        };
+
+        // 2. เมื่ออัปโหลดรูปจากเครื่อง ระบบจะบีบอัดและฝังรูปลงในโค้ด HTML ให้ทันที
+        uploader.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    // ย่อขนาดรูปให้พอดีกับกรอบวงกลม (500x500px) เพื่อให้โค้ดไม่ยาวเกินไป
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 500;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // แปลงเป็น Base64 JPEG คุณภาพสูง
+                    const base64DataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    imgEl.src = base64DataUrl;
+
+                    // แสดงปุ่มคัดลอกโค้ดที่ฝังรูปแล้ว
+                    copyBtn.classList.remove('hidden');
+                    copyBtn.onclick = function() {
+                        // สร้าง HTML ฉบับสมบูรณ์ที่ซ่อนแถบเครื่องมือด้านบนและฝังรูปถาวร
+                        const cloneDoc = document.documentElement.cloneNode(true);
+                        const cloneBar = cloneDoc.querySelector('#owner-helper-bar');
+                        if (cloneBar) cloneBar.remove();
+                        const cloneImg = cloneDoc.querySelector('#profile-img');
+                        if (cloneImg) cloneImg.setAttribute('src', base64DataUrl);
+
+                        const finalHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+                        navigator.clipboard.writeText(finalHtml).then(() => {
+                            alert('✅ คัดลอกโค้ดที่ฝังรูปโปรไฟล์เรียบร้อยแล้ว!\n\nให้นำโค้ดนี้ไปวางทับในไฟล์ index.html บน GitHub แล้วกด Commit changes รูปจะขึ้นถาวร 100% ค่ะ');
+                        });
+                    };
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
 </body>
 </html>
-"""
-
-readme_content = """# Portfolio Website - นางสาวปวีณา เหิมสารจอด (อุ๋มอิ๋ม)
-
-เว็บไซต์ Portfolio ส่วนตัว ออกแบบด้วย **Tailwind CSS** สไตล์เรียบหรู สบายตา ในธีมคิตตี้ พร้อมสำหรับอัปโหลดขึ้น **GitHub Pages**
-
-## ข้อมูลภายในเว็บไซต์
-- **ชื่อ - นามสกุล:** นางสาวปวีณา เหิมสารจอด (ชื่อเล่น: อุ๋มอิ๋ม)
-- **วันเกิด:** 6 กันยายน 2550
-- **ประวัติการศึกษา:**
-  - ป.1 - ป.6: โรงเรียนบ้านสารจอด
-  - ม.1 - ม.3: โรงเรียนบ้านเป้าวิทยา
-  - ม.4 - ม.6: โรงเรียนบ้านเป้าวิทยา
-  - ระดับอุดมศึกษา: วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น
-- **ช่องทางการติดต่อ:** 095-773-7087
-
-## วิธีใส่รูปโปรไฟล์ (ถ้าต้องการ)
-1. นำไฟล์รูปภาพของคุณ (เช่น `profile.jpg`) มาวางไว้ในโฟลเดอร์เดียวกับ `index.html`
-2. เปิดไฟล์ `index.html` ค้นหาคำว่า `🐱` แล้วแทนที่ส่วนกล่องข้อความด้วย `<img src="profile.jpg" alt="ปวีณา เหิมสารจอด" class="w-full h-full object-cover rounded-full">`
-
-## วิธีอัปโหลดขึ้น GitHub Pages
-1. สร้าง Repository ใหม่บน GitHub (เช่น `portfolio`)
-2. แตกไฟล์ ZIP นี้ แล้วอัปโหลดไฟล์ `index.html` (และรูปภาพถ้ามี) เข้าไปใน Repository
-3. เข้าไปที่เมนู **Settings** > **Pages**
-4. ในหัวข้อ **Build and deployment** เลือก Branch เป็น `main` และโฟลเดอร์ `/root` แล้วกด **Save**
-5. รอประมาณ 1-2 นาที เว็บไซต์ของคุณจะเปิดใช้งานได้ผ่านลิงก์ของ GitHub Pages ทันที
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-with open("README.md", "w", encoding="utf-8") as f:
-    f.write(readme_content)
-
-with zipfile.ZipFile("paweena-kitty-portfolio.zip", "w", zipfile.ZIP_DEFLATED) as zipf:
-    zipf.write("index.html")
-    zipf.write("README.md")
-
-print("Updated portfolio zip generated successfully.")
-https://github.com/69202302054-lab/Pawina-Hoemsanchot/blob/271d6292fe5583ca370e60d548b3f727c558a669/photo.jpeg
-https://69202302054-lab.github.io/Pawina-Hoemsanchot/
-<img src="photo.jpeg" alt="รูปโปรไฟล์" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-
