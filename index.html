@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+import zipfile
+
+html_content = """<!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -255,4 +257,42 @@
 
 </body>
 </html>
-https://github.com/69202302054-lab/Pawina-Hoemsanchot/blob/6b36762e388395a4149291ca5ddc6422ab2fae2e/Photo.jpeg
+"""
+
+readme_content = """# Portfolio Website - นางสาวปวีณา เหิมสารจอด (อุ๋มอิ๋ม)
+
+เว็บไซต์ Portfolio ส่วนตัว ออกแบบด้วย **Tailwind CSS** สไตล์เรียบหรู สบายตา ในธีมคิตตี้ พร้อมสำหรับอัปโหลดขึ้น **GitHub Pages**
+
+## ข้อมูลภายในเว็บไซต์
+- **ชื่อ - นามสกุล:** นางสาวปวีณา เหิมสารจอด (ชื่อเล่น: อุ๋มอิ๋ม)
+- **วันเกิด:** 6 กันยายน 2550
+- **ประวัติการศึกษา:**
+  - ป.1 - ป.6: โรงเรียนบ้านสารจอด
+  - ม.1 - ม.3: โรงเรียนบ้านเป้าวิทยา
+  - ม.4 - ม.6: โรงเรียนบ้านเป้าวิทยา
+  - ระดับอุดมศึกษา: วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น
+- **ช่องทางการติดต่อ:** 095-773-7087
+
+## วิธีใส่รูปโปรไฟล์ (ถ้าต้องการ)
+1. นำไฟล์รูปภาพของคุณ (เช่น `profile.jpg`) มาวางไว้ในโฟลเดอร์เดียวกับ `index.html`
+2. เปิดไฟล์ `index.html` ค้นหาคำว่า `🐱` แล้วแทนที่ส่วนกล่องข้อความด้วย `<img src="profile.jpg" alt="ปวีณา เหิมสารจอด" class="w-full h-full object-cover rounded-full">`
+
+## วิธีอัปโหลดขึ้น GitHub Pages
+1. สร้าง Repository ใหม่บน GitHub (เช่น `portfolio`)
+2. แตกไฟล์ ZIP นี้ แล้วอัปโหลดไฟล์ `index.html` (และรูปภาพถ้ามี) เข้าไปใน Repository
+3. เข้าไปที่เมนู **Settings** > **Pages**
+4. ในหัวข้อ **Build and deployment** เลือก Branch เป็น `main` และโฟลเดอร์ `/root` แล้วกด **Save**
+5. รอประมาณ 1-2 นาที เว็บไซต์ของคุณจะเปิดใช้งานได้ผ่านลิงก์ของ GitHub Pages ทันที
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+with open("README.md", "w", encoding="utf-8") as f:
+    f.write(readme_content)
+
+with zipfile.ZipFile("paweena-kitty-portfolio.zip", "w", zipfile.ZIP_DEFLATED) as zipf:
+    zipf.write("index.html")
+    zipf.write("README.md")
+
+print("Updated portfolio zip generated successfully.")
