@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paweena Hoemsanjod (Aum-Aim) | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kitty: {
+                            cream: '#FFFDFB',
+                            blush: '#FDF2F5',
+                            rose: '#F4C2D0',
+                            ribbon: '#E06D8B',
+                            charcoal: '#4A3F44',
+                            muted: '#8C7B82',
+                            gold: '#D8B48A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDFB;
+            color: #4A3F44;
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 30px -10px rgba(224, 109, 139, 0.14);
+        }
+        .bow-divider::before, .bow-divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #F4C2D0;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-kitty-rose selection:text-kitty-charcoal">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-kitty-cream/85 backdrop-blur-md border-b border-kitty-rose/30">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <svg class="w-7 h-7 text-kitty-ribbon transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 64 40" fill="currentColor">
+                    <path d="M26 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6zm-4.5-3.2C16.8 11.4 8.2 7.5 4.8 11.2c-3.5 3.8-3.5 13.8 0 17.6 3.4 3.7 12-0.2 16.7-5.6-.9-1.9-.9-4.5 0-6.4zm21 0c4.7-5.4 13.3-9.3 16.7-5.6 3.5 3.8 3.5 13.8 0 17.6-3.4 3.7-12-0.2-16.7-5.6.9-1.9.9-4.5 0-6.4z"/>
+                </svg>
+                <span class="font-serif text-xl font-semibold tracking-wide text-kitty-charcoal">Aum-Aim</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-kitty-muted">
+                <a href="#about" class="hover:text-kitty-ribbon transition-colors">ข้อมูลส่วนตัว</a>
+                <a href="#education" class="hover:text-kitty-ribbon transition-colors">ประวัติการศึกษา</a>
+                <a href="#qualities" class="hover:text-kitty-ribbon transition-colors">จุดเด่น & ความสนใจ</a>
+                <a href="#contact" class="px-5 py-2 rounded-full bg-kitty-blush text-kitty-ribbon hover:bg-kitty-ribbon hover:text-white transition-all">ติดต่อ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden py-20 md:py-28">
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-kitty-blush border border-kitty-rose/50 text-xs font-medium text-kitty-ribbon">
+                    <span>🎀</span>
+                    <span>นักศึกษา • วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-kitty-charcoal">
+                    สวัสดีค่ะ, ฉันชื่อ <br>
+                    <span class="text-kitty-ribbon">นางสาวปวีณา เหิมสารจอด</span>
+                </h1>
+                <p class="text-base md:text-lg text-kitty-muted leading-relaxed font-light">
+                    ชื่อเล่น <strong class="font-medium text-kitty-charcoal">อุ๋มอิ๋ม</strong> • มุ่งมั่นในการเรียนรู้และพัฒนาตนเองด้านวิทยาศาสตร์สุขภาพและการสาธารณสุข เพื่อร่วมเป็นส่วนหนึ่งในการดูแลและส่งเสริมคุณภาพชีวิตที่ดีของชุมชน
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4">
+                    <a href="#education" class="px-7 py-3 rounded-full bg-kitty-ribbon text-white font-medium text-sm shadow-sm hover:opacity-90 transition-all">
+                        ดูประวัติการศึกษา
+                    </a>
+                    <a href="#contact" class="px-7 py-3 rounded-full bg-white border border-kitty-rose text-kitty-charcoal font-medium text-sm hover:bg-kitty-blush transition-all">
+                        ช่องทางการติดต่อ
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Frame -->
+            <div class="md:col-span-5 flex justify-center">
+                <div class="relative w-64 h-64 md:w-72 md:h-72">
+                    <div class="absolute inset-0 rounded-full bg-kitty-blush border-2 border-dashed border-kitty-rose animate-[spin_45s_linear_infinite]"></div>
+                    <!-- Minimalist Bow Top Right -->
+                    <svg class="w-14 h-14 text-kitty-ribbon absolute -top-2 right-3 z-20 rotate-12 drop-shadow-sm" viewBox="0 0 64 40" fill="currentColor">
+                        <path d="M26 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6zm-4.5-3.2C16.8 11.4 8.2 7.5 4.8 11.2c-3.5 3.8-3.5 13.8 0 17.6 3.4 3.7 12-0.2 16.7-5.6-.9-1.9-.9-4.5 0-6.4zm21 0c4.7-5.4 13.3-9.3 16.7-5.6 3.5 3.8 3.5 13.8 0 17.6-3.4 3.7-12-0.2-16.7-5.6.9-1.9.9-4.5 0-6.4z"/>
+                    </svg>
+                    <div class="relative z-10 w-full h-full p-3">
+                        <div class="w-full h-full rounded-full bg-white border border-kitty-rose/60 overflow-hidden flex flex-col items-center justify-center text-center p-4 soft-shadow">
+                            <span class="text-5xl mb-2">🐱</span>
+                            <p class="font-medium text-sm text-kitty-charcoal">ปวีณา เหิมสารจอด</p>
+                            <p class="text-xs text-kitty-muted mt-1">(ใส่รูปโปรไฟล์ของคุณได้ที่นี่)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-kitty-blush/50 border-y border-kitty-rose/20">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
+            <div class="bow-divider flex items-center justify-center gap-4 max-w-xs mx-auto">
+                <span class="text-kitty-ribbon text-sm">🎀</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-kitty-charcoal">ข้อมูลส่วนตัว</h2>
+            <p class="text-kitty-muted leading-relaxed font-light max-w-2xl mx-auto">
+                ยินดีต้อนรับสู่เว็บไซต์ Portfolio ส่วนตัวของอุ๋มอิ๋มค่ะ เว็บไซต์นี้จัดทำขึ้นเพื่อรวบรวมประวัติส่วนตัว เส้นทางการศึกษา และช่องทางการติดต่อสำหรับการเรียนต่อ การฝึกประสบการณ์วิชาชีพ และการร่วมงานในอนาคต
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+                <div class="bg-white p-5 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <p class="text-xs text-kitty-muted mb-1">ชื่อ - นามสกุล</p>
+                    <p class="font-semibold text-sm text-kitty-charcoal">นางสาวปวีณา เหิมสารจอด</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <p class="text-xs text-kitty-muted mb-1">ชื่อเล่น</p>
+                    <p class="font-semibold text-sm text-kitty-ribbon">อุ๋มอิ๋ม</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <p class="text-xs text-kitty-muted mb-1">วันเดือนปีเกิด</p>
+                    <p class="font-semibold text-sm text-kitty-charcoal">6 กันยายน 2550</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <p class="text-xs text-kitty-muted mb-1">โทรศัพท์</p>
+                    <p class="font-semibold text-sm text-kitty-charcoal">095-773-7087</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline Section -->
+    <section id="education" class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-14 space-y-2">
+                <span class="text-xs uppercase tracking-widest text-kitty-ribbon font-semibold">Education Journey</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-kitty-charcoal">ประวัติการศึกษา</h2>
+            </div>
+
+            <div class="relative border-l-2 border-kitty-rose/70 ml-4 md:ml-8 space-y-8 pl-8">
+                <!-- Higher Education -->
+                <div class="bg-white p-6 rounded-3xl border border-kitty-ribbon/40 soft-shadow relative">
+                    <span class="w-4 h-4 rounded-full bg-kitty-ribbon absolute -left-[41px] top-7 ring-4 ring-kitty-blush"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold text-white bg-kitty-ribbon px-3 py-1 rounded-full">ระดับอุดมศึกษา (ปัจจุบัน)</span>
+                        <span class="text-xs text-kitty-muted">จังหวัดขอนแก่น</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-kitty-charcoal mt-2">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</h3>
+                    <p class="text-sm text-kitty-muted mt-1">ศึกษาต่อในระดับอุดมศึกษาด้านการสาธารณสุขและวิทยาศาสตร์สุขภาพ</p>
+                </div>
+
+                <!-- Senior High School -->
+                <div class="bg-white p-6 rounded-3xl border border-kitty-rose/40 soft-shadow relative">
+                    <span class="w-3.5 h-3.5 rounded-full bg-kitty-rose absolute -left-[40px] top-7 ring-4 ring-kitty-cream"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-medium text-kitty-ribbon bg-kitty-blush px-3 py-1 rounded-full">ระดับมัธยมศึกษาตอนปลาย (ม.4 – ม.6)</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-kitty-charcoal mt-2">โรงเรียนบ้านเป้าวิทยา</h3>
+                    <p class="text-sm text-kitty-muted mt-1">สำเร็จการศึกษาระดับชั้นมัธยมศึกษาตอนปลาย</p>
+                </div>
+
+                <!-- Junior High School -->
+                <div class="bg-white p-6 rounded-3xl border border-kitty-rose/40 soft-shadow relative">
+                    <span class="w-3.5 h-3.5 rounded-full bg-kitty-rose absolute -left-[40px] top-7 ring-4 ring-kitty-cream"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-medium text-kitty-ribbon bg-kitty-blush px-3 py-1 rounded-full">ระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-kitty-charcoal mt-2">โรงเรียนบ้านเป้าวิทยา</h3>
+                    <p class="text-sm text-kitty-muted mt-1">สำเร็จการศึกษาระดับชั้นมัธยมศึกษาตอนต้น</p>
+                </div>
+
+                <!-- Primary School -->
+                <div class="bg-white p-6 rounded-3xl border border-kitty-rose/40 soft-shadow relative">
+                    <span class="w-3.5 h-3.5 rounded-full bg-kitty-rose absolute -left-[40px] top-7 ring-4 ring-kitty-cream"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-medium text-kitty-ribbon bg-kitty-blush px-3 py-1 rounded-full">ระดับประถมศึกษา (ป.1 – ป.6)</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-kitty-charcoal mt-2">โรงเรียนบ้านสารจอด</h3>
+                    <p class="text-sm text-kitty-muted mt-1">สำเร็จการศึกษาระดับชั้นประถมศึกษา</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualities & Interests Section -->
+    <section id="qualities" class="py-16 bg-kitty-blush/50 border-y border-kitty-rose/20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs uppercase tracking-widest text-kitty-ribbon font-semibold">Profile Highlights</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-kitty-charcoal">จุดเด่นและทักษะส่วนตัว</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <div class="w-10 h-10 rounded-full bg-kitty-blush text-kitty-ribbon flex items-center justify-center text-lg mb-4">🩺</div>
+                    <h3 class="font-semibold text-base mb-2 text-kitty-charcoal">ความสนใจด้านสาธารณสุข</h3>
+                    <p class="text-sm text-kitty-muted font-light leading-relaxed">
+                        มีความตั้งใจในการเรียนรู้ด้านการดูแลสุขภาพ การป้องกันโรค และการส่งเสริมสุขภาวะที่ดีในระดับบุคคลและชุมชน
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <div class="w-10 h-10 rounded-full bg-kitty-blush text-kitty-ribbon flex items-center justify-center text-lg mb-4">🤝</div>
+                    <h3 class="font-semibold text-base mb-2 text-kitty-charcoal">การสื่อสารและการทำงานร่วมกับผู้อื่น</h3>
+                    <p class="text-sm text-kitty-muted font-light leading-relaxed">
+                        มีมนุษยสัมพันธ์ที่ดี รับฟังผู้อื่น พร้อมปรับตัวและทำงานร่วมกับทีมได้อย่างราบรื่นและมีความรับผิดชอบ
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-kitty-rose/30 soft-shadow">
+                    <div class="w-10 h-10 rounded-full bg-kitty-blush text-kitty-ribbon flex items-center justify-center text-lg mb-4">🎀</div>
+                    <h3 class="font-semibold text-base mb-2 text-kitty-charcoal">ความใส่ใจในรายละเอียด</h3>
+                    <p class="text-sm text-kitty-muted font-light leading-relaxed">
+                        มุ่งมั่นทำงานที่ได้รับมอบหมายด้วยความละเอียดรอบคอบ และกระตือรือร้นในการพัฒนาทักษะใหม่ๆ อยู่เสมอ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-kitty-cream py-16">
+        <div class="max-w-3xl mx-auto px-6 text-center space-y-6">
+            <svg class="w-10 h-10 text-kitty-ribbon mx-auto" viewBox="0 0 64 40" fill="currentColor">
+                <path d="M26 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6zm-4.5-3.2C16.8 11.4 8.2 7.5 4.8 11.2c-3.5 3.8-3.5 13.8 0 17.6 3.4 3.7 12-0.2 16.7-5.6-.9-1.9-.9-4.5 0-6.4zm21 0c4.7-5.4 13.3-9.3 16.7-5.6 3.5 3.8 3.5 13.8 0 17.6-3.4 3.7-12-0.2-16.7-5.6.9-1.9.9-4.5 0-6.4z"/>
+            </svg>
+            <h2 class="text-2xl font-bold text-kitty-charcoal">ช่องทางการติดต่อ</h2>
+            <p class="text-sm text-kitty-muted font-light">
+                หากต้องการติดต่อสอบถามข้อมูลเพิ่มเติม สามารถติดต่ออุ๋มอิ๋มได้โดยตรงผ่านหมายเลขโทรศัพท์ด้านล่างนี้ค่ะ
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <a href="tel:0957737087" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-kitty-ribbon text-white font-medium text-sm shadow-sm hover:opacity-90 transition-all">
+                    <span>📞</span>
+                    <span>โทร: 095-773-7087</span>
+                </a>
+            </div>
+            <div class="pt-10 border-t border-kitty-rose/30 text-xs text-kitty-muted">
+                © 2026 นางสาวปวีณา เหิมสารจอด (อุ๋มอิ๋ม) • Portfolio Website
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
